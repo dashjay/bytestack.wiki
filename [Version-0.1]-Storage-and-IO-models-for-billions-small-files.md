@@ -86,4 +86,18 @@ pub struct DataRecordHeader {
     /// data_magic_record_end is used to recognize this is data_record_end start, which is always _DATA_RECORD_HEADER_MAGIC_END
     data_magic_record_end: u32,
 }
+
+
+/// DataRecord is a dummy struct not on disk, records arrange like this:
+/// | header (20 bytes) | data | padding | <- this item padding to 4K
+#[derive(Debug)]
+pub struct DataRecord {
+    /// header is DataRecordHeader, hold some metadata.
+    pub header: DataRecordHeader,
+    /// data is the true user data.
+    pub data: Vec<u8>,
+    /// padding is all /0
+    pub padding: Vec<u8>,
+}
+
 ```
