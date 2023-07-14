@@ -25,6 +25,16 @@ magic_header（16 bytes | padding to 4k）        ｜
 index_item 1(32 bytes) | index_item 2(32 bytes) ......
 ------------------------------------------------
 
+/// IndexMagicHeader will be serialized with bincode and save to file header in every index file, which is used to
+/// identification this is an index file, this struct SHOULD NOT BE MODIFIED!!!
+#[derive(Serialize, Deserialize, Debug)]
+pub struct IndexMagicHeader {
+    /// index_header_magic should always be _INDEX_HEADER_MAGIC
+    index_header_magic: u64,
+    /// stack_id is used to identify which data or meta are associated with this file
+    pub stack_id: u64,
+}
+
 /// IndexRecord carries cookie, offset_data, size_data, offset_meta, size_meta of the data
 /// # Note
 /// Every index item will be like this: `| cookie: u32 | offset_data: u64 | size_data: u64 | offset_meta: u64 | size_meta: u32 | (30 bytes)`
