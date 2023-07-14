@@ -69,3 +69,21 @@ data_header_0 (20 bytes) | data | padding to 4k |
 data_header_n (20 bytes) | data | padding to 4k |
 ------------------------------------------------
 
+/// DataRecordHeader carries cookie, size and crc info of this data record
+/// # Note
+/// Every data item start with this DataRecordHeader like this:
+/// `| data_magic_record_start: u32 | cookie: u32 | size: u32 | crc: u32 | data_magic_record_end: u32 | (20 bytes)`
+#[derive(Serialize, Deserialize, Debug, Default)]
+pub struct DataRecordHeader {
+    /// data_magic_record_start is used to recognize this is data_record_header start, which is always _DATA_RECORD_HEADER_MAGIC_START
+    data_magic_record_start: u32,
+    /// cookie is a random u32 that forbid user to guess the offset.
+    pub cookie: u32,
+    /// size of data
+    pub size: u32,
+    /// crc of data
+    pub crc: u32,
+    /// data_magic_record_end is used to recognize this is data_record_end start, which is always _DATA_RECORD_HEADER_MAGIC_END
+    data_magic_record_end: u32,
+}
+```
