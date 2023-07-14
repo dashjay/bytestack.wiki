@@ -101,3 +101,25 @@ pub struct DataRecord {
 }
 
 ```
+
+### meta 文件格式
+
+```rust
+---------------------------------
+magic_header \n             ｜ 
+---------------------------------
+{item} \n {item} \n         |
+-------------------------------
+/// MetaRecord carries create_time, offset_data, size_data, cookie, filename and extra_info of data
+/// # Note
+/// MetaRecord will be marshaled to json
+#[derive(Serialize, Deserialize, Debug)]
+pub struct MetaRecord {
+    create_time: u64,
+    offset_data: u64,
+    size_data: u32,
+    cookie: u32,
+    filename: String,
+    extra: Vec<u8>,
+}
+```
