@@ -1,0 +1,45 @@
+## 需求
+AI 大模型训练过程，CV 模型训练过程中产生的需求。
+
+## 如何存储 1 亿多个文件？
+- 元数据问题：存储一个文件的元数据所需的空间是一定的，如果单个文件的尺寸越小，那么大量文件中，元数据的整个占比就会越大。
+- 索引问题：几亿个文件的索引是一个很大的问题。
+- 可靠性问题和容量问题：元数据部分的可靠性非常重要，数据部分的容量占用问题应该如何解决？
+
+## 已有的可借鉴的方案：
+- facebook f4 haystack 《Finding a needle in Haystack: Facebook’s photo storage》（没开源）
+- seaweedfs（相对可靠的开源方案，但是需要自己维护和部署【搞过 Ceph 的都知道】
+- S3 （大量请求带来巨大的费用），其他 azure 云也是可以的
+
+## 第一期方案设计
+
+整体思路都是打包小文件，进行整体上传，
+打包格式如下：
+
+
+```rust
+index file 格式
+------------------------------------------------
+magic_header（16 bytes | padding to 4k）        ｜ 
+------------------------------------------------
+index_item 1(32 bytes) | index_item 2(32 bytes) ......
+------------------------------------------------
+
+/// IndexRecord carries cookie, offset_data, size_data, offset_meta, size_meta of the data
+/// # Note
+/// Every index item will be like this: `| cookie: u32 | offset_data: u64 | size_data: u64 | offset_meta: u64 | size_meta: u32 | (30 bytes)`
+#[derive(Serialize, Deserialize, Debug)]
+pub struct IndexRecord {
+    /// cookie is a random u32 that forbid user to guess the offset, duplicate in DataRecordHeader
+    pub cookie: u32,
+    /// offset_data is offset of corresponding data in data file
+    pub offset_data: u64,
+    /// size_data is size of corresponding data in data file 
+    pub size_data: u32,
+    /// offset_meta is offset of corresponding meta in meta file
+    pub offset_meta: u64,
+    /// size_meta is size of corresponding meta in meta file
+    pub size_meta: u32,
+}
+
+```
