@@ -45,6 +45,9 @@ manager(controller) 定期通过声明式语意来 makesure 所有的文件都�
 可以用这个库或者自己实现一个：[https://github.com/tidwall/redcon.rs](https://github.com/tidwall/redcon.rs) 这样就不需要复杂冗余的 http/1.1 和难以维护的 grpc 服务了，用户可以用 redis client 来轻松访问数据：
 
 ```
+
+先用 manager 的 locate 请求，确定一下数据的位置：
+
 telnet turbo:8080
 GET 107,10003cc6c041
 .........
