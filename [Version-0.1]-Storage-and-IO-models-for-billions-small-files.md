@@ -130,7 +130,21 @@ pub struct MetaRecord {
 }
 ```
 
+## SDK
+
+impl Handler{
+    fn open_reader(path: &str) -> BSReader;
+    fn open_writer(path: &str) -> BSWriter;
+    .....
+}
+
 每 put 一个文件就会返回一个唯一的 ID，类似：`107,10003cc6c041`
+
+## BIN 
+
+bst stat s3://bucket/dasdasd.bs/
+bst ls s3://bucket/dasdasd.bs/
+bst get --index-id `107,10003cc6c041` --path s3://bucket/dasdasd.bs/ --output /dev/stdout ...
 
 ## 小文件访问方式
 
@@ -144,4 +158,4 @@ pub struct MetaRecord {
 
 
 ## 缺点：
-- 数据集欠缺管理和维护
+- 数据集欠缺治理和加速读取的功能
