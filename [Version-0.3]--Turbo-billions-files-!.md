@@ -49,3 +49,14 @@ telnet turbo:8080
 GET 107,10003cc6c041
 .........
 ```
+
+然后后面的工作就是需要提供各种 binding 或者库来 acccess 数据：
+- python
+- golang
+- c/c++
+- ...
+
+然后开发者们就可以快速使用我们的系统了，优势：
+- 可靠性问题不需要我们自己解决，可以一来共有用或者 ceph-rgw 或者 minio
+- 服务简单，部署运维难度非常低，一个 mongodb 集群，一个 controller 还可以支持 HA（因为无状态的，一致性压力都给 Mongodb transaction 来承担）
+- SDK 丰富，读写的 SDK 支持多语言
