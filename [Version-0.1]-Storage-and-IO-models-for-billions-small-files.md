@@ -132,11 +132,13 @@ pub struct MetaRecord {
 
 ## SDK
 
+```
 impl Handler{
     fn open_reader(path: &str) -> BSReader;
     fn open_writer(path: &str) -> BSWriter;
     .....
 }
+```
 
 每 put 一个文件就会返回一个唯一的 ID，类似：`107,10003cc6c041`
 
