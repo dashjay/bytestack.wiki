@@ -1,7 +1,7 @@
 # 简介
 
 ## 需求
-AI 大模型训练过程，CV 模型训练过程中产生的需求。
+AI 大模型训练过程，CV 模型训练过程中产生的需求。前两天从阿里那边借来一份数据大概 250T 左右的总数据包含什么：[laion-5b](https://laion.ai/blog/laion-5b/) 还有一些其他的，结果下载和上传，使用了好几个月，耗费了非常大的成本！！！
 
 ## 如何存储 1 亿多个文件？
 - 元数据问题：存储一个文件的元数据所需的空间是一定的，如果单个文件的尺寸越小，那么大量文件中，元数据的整个占比就会越大。
@@ -9,16 +9,18 @@ AI 大模型训练过程，CV 模型训练过程中产生的需求。
 - 可靠性问题和容量问题：元数据部分的可靠性非常重要，数据部分的容量占用问题应该如何解决？
 
 ## 已有的可借鉴的方案：
-- facebook f4 haystack 《Finding a needle in Haystack: Facebook’s photo storage》（没开源）
+- facebook haystack [《Finding a needle in Haystack: Facebook’s photo storage》](https://www.usenix.org/legacy/events/osdi10/tech/full_papers/Beaver.pdf)（只有论文，没有开源代码）
 - seaweedfs（相对可靠的开源方案，但是需要自己维护和部署【搞过 Ceph 的都知道】
-- S3 （大量请求带来巨大的费用），其他 azure 云也是可以的
+- 公有云S3 （大量请求带来巨大的费用）
 
-# 第一期方案
+# 第一期方案（借鉴 haystack 的聚合格式，依赖其他 s3 的可靠性）
 
-## 打包方法
+## 小文件聚合方法
 
 整体思路都是打包小文件，进行整体上传，
 打包格式如下
+
+> magic_header 类似 superblock.
 
 ### 索引文件
 
@@ -128,4 +130,18 @@ pub struct MetaRecord {
 }
 ```
 
-## 
+每 put 一个文件就会返回一个唯一的 ID，类似：`107,10003cc6c041`
+
+## 小文件访问方式
+
+- index 解析完成之后可以顺序读数据，随机 range_get，可以对数据进行读取。
+- 使用 `107,10003cc6c041` 来读取数据
+
+
+## 特别之处：
+- 索引交给了用户自己去做，也许可以被忽略（数据集几千万个文件，用户可能真的不在乎哪个文件）
+- s3://bucket/https://mit-spider/{500bytes}/124.txt => s3://bucket/path/1.{data,idx,meta}
+
+
+## 缺点：
+- 数据集欠缺管理和维护
