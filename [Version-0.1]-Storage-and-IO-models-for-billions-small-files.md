@@ -144,9 +144,11 @@ impl Handler{
 
 ## BIN 
 
+```
 bst stat s3://bucket/dasdasd.bs/
 bst ls s3://bucket/dasdasd.bs/
 bst get --index-id `107,10003cc6c041` --path s3://bucket/dasdasd.bs/ --output /dev/stdout ...
+```
 
 ## 小文件访问方式
 
