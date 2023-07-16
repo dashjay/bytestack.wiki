@@ -1,1 +1,2 @@
-TODO
+- uouring [https://rustmagazine.github.io/rust_magazine_2021/chapter_2/io_uring_intro.html](https://rustmagazine.github.io/rust_magazine_2021/chapter_2/io_uring_intro.html)
+- directio [https://github.com/rigma/directio-rs](https://github.com/rigma/directio-rs)
