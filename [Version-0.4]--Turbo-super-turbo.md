@@ -3,7 +3,7 @@
 - libaio [https://github.com/jsgf/libaio-rust/blob/master/src/directio.rs](https://github.com/jsgf/libaio-rust/blob/master/src/directio.rs)
 - unsafe [https://doc.rust-lang.org/book/ch19-01-unsafe-rust.html](https://doc.rust-lang.org/book/ch19-01-unsafe-rust.html)
 
-```
+```rust
 fn read_magic_header(file: &File) -> Result<BtrfsSuperblock> {
     let mut imh: IndexMagicHeader = unsafe { std::mem::zeroed() };
     let imh_size = std::mem::size_of::<IndexMagicHeader>();
