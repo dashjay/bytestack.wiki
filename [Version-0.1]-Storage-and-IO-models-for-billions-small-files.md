@@ -64,7 +64,7 @@ pub struct IndexRecord {
 ### 数据文件
 
 ```rust
-index file 格式
+data file 格式
 ------------------------------------------------
 magic_header（16 bytes | padding to 4k)         ｜ 
 ------------------------------------------------
